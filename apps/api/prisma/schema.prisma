@@ -17,4 +17,28 @@ model Category {
   slug String @unique
   nameEn String
   nameEs String
+  reports Report[]
+}
+
+enum ReportStatus {
+  NEW
+  ASSIGNED
+  IN_PROGRESS
+  RESOLVED
+  REJECTED
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  title       String
+  description String
+  lat         Float
+  lng         Float
+  address     String?
+  categoryId  String
+  category    Category     @relation(fields: [categoryId], references: [id])
+  status      ReportStatus @default(NEW)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  resolvedAt  DateTime?
 }

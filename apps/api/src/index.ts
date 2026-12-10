@@ -50,6 +50,14 @@ app.post("/reports", async (req, res) => {
   }
 });
 
+app.get("/reports", async (_req, res) => {
+  const reports = await prisma.report.findMany({
+    include: { category: true },
+    orderBy: { createdAt: "desc" },
+  });
+  res.json(reports);
+});
+
 app.listen(port, () => {
   console.log(`API listening on http://localhost:${port}`);
 });

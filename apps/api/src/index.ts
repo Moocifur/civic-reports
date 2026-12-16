@@ -1,10 +1,12 @@
 import express from "express";
 import { prisma } from "./lib/prisma";
 import { createReportSchema } from "./schemas/report";
+import cors from "cors";
 
 const app = express();
 const port = 3001;
 
+app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
 function isForeignKeyError(error: unknown): boolean {
